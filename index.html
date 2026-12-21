@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b100d">
+<title>BlayzerMC — Minecraft Network</title>
+<style>
+:root{--bg:#0b100d;--surface:#121b15;--surface2:#19251c;--line:#293b2d;--green:#73e28b;--green2:#3eae5c;--text:#f2f7f2;--muted:#a6b5a8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,Arial,sans-serif}
+.wrap{width:min(1160px,calc(100% - 40px));margin:auto}a{color:inherit;text-decoration:none}
+header{height:78px;position:sticky;top:0;z-index:10;background:#0b100deF;border-bottom:1px solid #ffffff12;backdrop-filter:blur(15px)}
+.nav{height:100%;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:flex;align-items:center;gap:12px;font-weight:950;letter-spacing:1px;font-size:19px}.cube{width:39px;height:39px;border-radius:11px;background:linear-gradient(145deg,#9af5a9,#2f9f50);color:#092010;display:grid;place-items:center;font-size:23px}
+nav{display:flex;gap:26px;color:var(--muted);font-size:14px;font-weight:650}nav a:hover{color:var(--green)}.button{display:inline-flex;align-items:center;justify-content:center;padding:12px 18px;border-radius:9px;background:var(--green);color:#0b1a0e;font-size:13px;font-weight:900;border:1px solid transparent;cursor:pointer}.button:hover{background:#91f0a2}.button.ghost{background:#17231a;color:var(--text);border-color:#344b38}
+.hero{padding:105px 0 80px;text-align:center;background:radial-gradient(ellipse at 50% 15%,#24533275,transparent 58%),linear-gradient(180deg,#0d1710 0%,var(--bg) 100%);border-bottom:1px solid #ffffff0a}
+.kicker{color:var(--green);font-size:12px;letter-spacing:2.5px;font-weight:900;text-transform:uppercase}.hero h1{font-size:clamp(48px,8vw,88px);line-height:.98;letter-spacing:-4px;margin:22px 0 18px;font-weight:1000}.hero h1 span{color:var(--green)}.hero p{max-width:680px;margin:0 auto;color:var(--muted);font-size:17px;line-height:1.75}.hero-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:30px}
+.ipbar{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;margin:34px auto 0;padding:13px 17px;border:1px solid #385440;background:#111d14;border-radius:12px;width:fit-content;max-width:100%}.ipbar small{color:var(--muted);font-weight:800;letter-spacing:1px}.ipbar strong{font-size:14px;letter-spacing:.3px}
+section{padding:76px 0}.section-title{text-align:center;margin-bottom:34px}.section-title .kicker{display:block;margin-bottom:10px}.section-title h2{font-size:clamp(29px,4vw,42px);letter-spacing:-1.3px;margin:0 0 10px}.section-title p{margin:0;color:var(--muted);font-size:15px}
+.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.feature{padding:25px;border:1px solid var(--line);border-radius:15px;background:linear-gradient(145deg,#17231a,#101711)}.feature-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:11px;background:#24432b;color:var(--green);font-size:20px;margin-bottom:18px}.feature h3{margin:0 0 9px;font-size:18px}.feature p{margin:0;color:var(--muted);font-size:14px;line-height:1.65}
+.server-panel{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:stretch}.server-box,.box{border:1px solid var(--line);background:var(--surface);border-radius:16px;padding:24px}.server-box{background:radial-gradient(ellipse at 100% 0%,#28573555,transparent 60%),var(--surface)}.server-box h3,.box h3{margin:0 0 18px}.statusline{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:14px 0;border-bottom:1px solid #ffffff12}.status{font-size:12px;font-weight:900;color:#f0d47a;background:#3a321d;padding:7px 10px;border-radius:20px}.muted{color:var(--muted);font-size:13px;line-height:1.6}.statrow{display:flex;gap:12px;margin-top:18px}.mini-stat{flex:1;background:#0e1710;border:1px solid #25372a;border-radius:11px;padding:13px}.mini-stat strong{display:block;font-size:24px}.mini-stat span{font-size:11px;color:var(--muted)}
+.tablebox{overflow-x:auto;border:1px solid var(--line);border-radius:15px;background:var(--surface)}table{width:100%;border-collapse:collapse;text-align:left;min-width:560px;font-size:13px}th{padding:15px;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.8px;border-bottom:1px solid var(--line)}td{padding:15px;border-bottom:1px solid #ffffff0c}tr:last-child td{border:0}.player{display:flex;align-items:center;gap:9px;font-weight:800}.avatar{width:29px;height:29px;display:grid;place-items:center;border-radius:7px;background:#294630;color:#c5f6ce}.pill{padding:5px 8px;border-radius:6px;background:#432326;color:#ff9c9c;font-size:11px;font-weight:850}.pill.warn{background:#3a321e;color:#f0d47a}.note{margin-top:14px;color:var(--muted);font-size:12px;line-height:1.6}
+.staff-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.staff-card{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:15px;background:var(--surface);border:1px solid var(--line);border-radius:12px}.staff-name{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:800}.role{font-size:10px;font-weight:900;letter-spacing:.4px;color:var(--green);background:#1d3825;padding:6px 8px;border-radius:6px;white-space:nowrap}
+.discord{padding:36px;border-radius:17px;border:1px solid #385440;background:radial-gradient(ellipse at 100% 0%,#2c633b55,transparent 55%),#142019;display:flex;justify-content:space-between;align-items:center;gap:20px}.discord h2{margin:0 0 8px;font-size:25px}.discord p{margin:0;color:var(--muted);font-size:14px}
+footer{padding:27px 0;border-top:1px solid var(--line);color:var(--muted);font-size:12px}.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:800px){nav{display:none}.hero{padding:75px 0 60px}.hero h1{letter-spacing:-2px}.feature-grid{grid-template-columns:1fr}.server-panel{grid-template-columns:1fr}.staff-grid{grid-template-columns:1fr 1fr}.discord{align-items:flex-start;flex-direction:column}}
+@media(max-width:480px){.staff-grid{grid-template-columns:1fr}.wrap{width:min(100% - 28px,1160px)}.ipbar{width:100%}}
+</style></head>
+<body>
+<header><div class="wrap nav">
+<a class="brand" href="#"><span class="cube">◆</span><span>BLAYZER<span style="color:var(--green)">MC</span></span></a>
+<nav><a href="#server">Server</a><a href="#community">Community</a><a href="#punizioni">Punizioni</a><a href="#staff">Staff</a></nav>
+<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><a class="button ghost" href="/login.html" id="loginLink">Accedi</a><a class="button" href="/register.html" id="registerLink">Registrati</a><span id="userArea" style="display:none;color:var(--green);font-size:13px;font-weight:800"></span><button class="button ghost" id="logoutBtn" style="display:none">Esci</button><a class="button" href="https://discord.gg/pyugm7vkj" target="_blank" rel="noopener">Entra su Discord ↗</a></div>
+</div></header>
+<main>
+<section class="hero">
+<div class="wrap">
+<div class="kicker">✦ Il network Minecraft ✦</div>
+<h1>IL TUO MONDO.<br><span>LE TUE REGOLE.</span></h1>
+<p>Benvenuto su BlayzerMC: entra in gioco, incontra la community e vivi la tua prossima avventura. Tutte le informazioni del server sono qui.</p>
+<div class="hero-actions"><a class="button" href="#server">Scopri il server</a><a class="button ghost" href="#punizioni">Registro punizioni</a></div>
+<div class="ipbar"><small>JAVA IP</small><strong id="serverAddress">blayzermc.mcserv.xyz</strong><button class="button" id="copyBtn">COPIA IP</button></div>
+</div></section>
+<section id="community"><div class="wrap">
+<div class="section-title"><span class="kicker">BLAYZERMC NETWORK</span><h2>Una community, tante avventure.</h2><p>Le informazioni principali del server, raccolte in un unico portale.</p></div>
+<div class="feature-grid">
+<article class="feature"><div class="feature-icon">⚡</div><h3>Esperienza di gioco</h3><p>Entra nel server e scopri cosa ha da offrire BlayzerMC insieme agli altri giocatori.</p></article>
+<article class="feature"><div class="feature-icon">🛡</div><h3>Staff presente</h3><p>Un team con ruoli diversi si occupa della community e del rispetto del regolamento.</p></article>
+<article class="feature"><div class="feature-icon">📊</div><h3>Informazioni chiare</h3><p>Consulta lo stato del server, i membri dello staff e il registro delle sanzioni.</p></article>
+</div></div></section>
+<section id="server"><div class="wrap">
+<div class="section-title"><span class="kicker">SERVER STATUS</span><h2>Stato del server</h2><p>Controlla se BlayzerMC è raggiungibile prima di entrare.</p></div>
+<div class="server-panel">
+<div class="server-box"><h3>BlayzerMC</h3><div class="statusline"><span class="muted">Stato attuale</span><span class="status" id="statusBadge">● DA CONFIGURARE</span></div><div class="statusline"><span class="muted">Indirizzo</span><strong>blayzermc.mcserv.xyz</strong></div><div class="statrow"><div class="mini-stat"><strong id="onlineCount">—</strong><span>GIOCATORI ONLINE</span></div><div class="mini-stat"><strong id="staffCount">13</strong><span>RUOLI STAFF</span></div></div><p class="note" id="statusNote">Lo stato live sarà disponibile quando verrà collegato un servizio di monitoraggio compatibile.</p></div>
+<div class="box"><h3>Come entrare</h3><p class="muted">Apri Minecraft, vai nella sezione Multiplayer e aggiungi un nuovo server.</p><div class="statusline"><span class="muted">Indirizzo server</span><strong>blayzermc.mcserv.xyz</strong></div><p class="muted">Copia l'indirizzo e incollalo nel campo dedicato. Poi salva e connettiti!</p><a class="button ghost" href="https://discord.gg/pyugm7vkj" target="_blank" rel="noopener">Hai bisogno di aiuto?</a></div>
+</div></div></section>
+<section id="punizioni"><div class="wrap">
+<div class="section-title"><span class="kicker">FAIR PLAY</span><h2>Registro punizioni</h2><p>Consulta le sanzioni pubblicate dallo staff.</p></div>
+<div class="tablebox"><table><thead><tr><th>Giocatore</th><th>Motivo</th><th>Tipo</th><th>Data</th></tr></thead><tbody id="punishmentRows">
+<tr><td>AlexMiner</td><td>Insulti in chat</td><td><span class="pill warn">Mute</span></td><td>20/12/2026</td></tr>
+<tr><td>StevePro</td><td>Uso di cheat</td><td><span class="pill">Ban</span></td><td>18/12/2026</td></tr>
+<tr><td>CraftLuca</td><td>Spam ripetuto</td><td><span class="pill warn">Warn</span></td><td>16/12/2026</td></tr>
+</tbody></table></div><p class="note">Le righe presenti sono esempi dimostrativi: prima di pubblicare il sito sostituiscile con dati reali che sei autorizzato a rendere pubblici. Non pubblicare dati personali.</p>
+</div></section>
+<section id="staff"><div class="wrap">
+<div class="section-title"><span class="kicker">IL NOSTRO TEAM</span><h2>Conosci lo staff</h2><p>Questi sono i gradi presenti nel team BlayzerMC.</p></div>
+<div class="staff-grid" id="staffList"></div>
+<p class="note">I nomi dei membri sono ancora da inserire.</p>
+</div></section>
+<section><div class="wrap"><div class="discord"><div><h2>Entra nella community</h2><p>Unisciti al Discord ufficiale di BlayzerMC per news e supporto.</p></div><a class="button" href="https://discord.gg/pyugm7vkj" target="_blank" rel="noopener">UNISCITI AL DISCORD ↗</a></div></div></section>
+</main>
+<footer><div class="wrap foot"><span>© <span id="year"></span> BlayzerMC. Tutti i diritti riservati.</span><span>Non affiliato con Mojang o Microsoft.</span></div></footer>
+<script>
+const CONFIG={
+ serverAddress:"blayzermc.mcserv.xyz",
+ statusApi:"",
+ discordUrl:"https://discord.gg/pyugm7vkj",
+ staffRoles:["Trainee","Helper","Sr. Helper","Mod","Sr. Mod","Builder","Sr. Builder","Dev","Sr. Dev","Admin","Sr. Admin","Owner","Founder"],
+ punishments:[
+  {player:"AlexMiner",reason:"Insulti in chat",type:"Mute",date:"20/12/2026"},
+  {player:"StevePro",reason:"Uso di cheat",type:"Ban",date:"18/12/2026"},
+  {player:"CraftLuca",reason:"Spam ripetuto",type:"Warn",date:"16/12/2026"}
+ ]
+};
+const $=id=>document.getElementById(id);
+$("year").textContent=new Date().getFullYear();
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+$("staffList").innerHTML=CONFIG.staffRoles.map(role=>`<div class="staff-card"><span class="staff-name"><span class="avatar">${esc(role[0])}</span>Nome da inserire</span><span class="role">${esc(role)}</span></div>`).join("");
+$("staffCount").textContent=CONFIG.staffRoles.length;
+$("punishmentRows").innerHTML=CONFIG.punishments.map(p=>`<tr><td><span class="player"><span class="avatar">${esc(p.player[0])}</span>${esc(p.player)}</span></td><td>${esc(p.reason)}</td><td><span class="${p.type.toLowerCase()==="ban"?"pill":"pill warn"}">${esc(p.type)}</span></td><td>${esc(p.date)}</td></tr>`).join("");
+$("copyBtn").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(CONFIG.serverAddress);$("copyBtn").textContent="COPIATO!";setTimeout(()=>$("copyBtn").textContent="COPIA IP",1800)}catch(e){$("copyBtn").textContent=CONFIG.serverAddress}});
+async function refreshStatus(){if(!CONFIG.statusApi)return;try{const r=await fetch(CONFIG.statusApi);if(!r.ok)throw Error();const d=await r.json();const on=!!(d.online??d.status);$("statusBadge").textContent=on?"● ONLINE":"● OFFLINE";$("statusBadge").style.color=on?"#91f0a2":"#ff9c9c";$("statusBadge").style.background=on?"#193d26":"#432326";$("onlineCount").textContent=on?(d.players?.online??d.players?.now??"✓"):"0";$("statusNote").textContent=on?"Il server è raggiungibile.":"Il server al momento non risulta raggiungibile."}catch(e){$("statusBadge").textContent="● NON DISPONIBILE";$("statusNote").textContent="Impossibile leggere lo stato dal servizio configurato.";}}
+refreshStatus();if(CONFIG.statusApi)setInterval(refreshStatus,60000);
+(async()=>{try{const r=await fetch("/api/me");const d=await r.json();if(d.user){$("loginLink").style.display="none";$("registerLink").style.display="none";$("userArea").style.display="inline";$("userArea").textContent="Ciao, "+d.user.nickname+" ("+d.user.role+")";$("logoutBtn").style.display="inline-flex";$("logoutBtn").onclick=async()=>{await fetch("/api/logout",{method:"POST"});location.reload();};}}catch(e){}})();
+</script></body></html>
